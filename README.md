@@ -25,6 +25,84 @@ Traditional file integrity monitoring systems can identify whether a file has ch
 
 SafeX aims to bridge this gap by combining filesystem monitoring, cryptographic hashing, process information, and system audit records into a unified investigation workflow.
 
+## 📊 Project Information
+
+| Attribute | Details |
+|---|---|
+| Project Name | SafeX |
+| Project Category | Cybersecurity & Digital Forensics |
+| Primary Language | Python |
+| Project Type | Security Monitoring & Investigation |
+| Core Focus | File Activity Attribution |
+| Hashing Algorithm | SHA-256 |
+| Monitoring | Filesystem & OS Audit Events |
+| Development Status | Under Development |
+| Intended Environment | Windows / Linux (platform-dependent) |
+
+## 🕵️ Investigation Capabilities
+
+SafeX is designed to support investigations into:
+
+- Unauthorised file modifications
+- Suspicious file access activity
+- File deletion and renaming
+- User-account-associated activities
+- Process-related file operations
+- Digital evidence integrity verification
+
+## 📋 Sample Investigation Scenario
+
+**Scenario:** A confidential company document has been modified without authorisation.
+
+The investigation aims to collect:
+
+| Investigation Field | Example |
+|---|---|
+| File Name | confidential_report.txt |
+| Event Type | File Modified |
+| Associated User | test_user |
+| Process Name | text_editor |
+| Process ID | 2451 |
+| Event Timestamp | Recorded event time |
+| Original SHA-256 | Baseline fingerprint |
+| Current SHA-256 | Updated fingerprint |
+| Investigation Status | Modification Detected |
+
+*Note: Example data only. Actual attribution fields depend on the operating-system audit events collected.*
+
+## 🧪 Testing & Validation
+
+Planned validation scenarios:
+
+- [ ] Detect file modifications.
+- [ ] Identify deleted files.
+- [ ] Detect file renaming.
+- [ ] Record newly created files.
+- [ ] Verify SHA-256 hash differences.
+- [ ] Collect available user-account information.
+- [ ] Correlate file events with process information.
+- [ ] Generate an investigation report.
+
+## 🗺️ Development Roadmap
+
+- [x] GitHub repository initialization.
+- [x] Project concept and documentation.
+- [ ] Core filesystem monitoring.
+- [ ] SHA-256 integrity verification.
+- [ ] Operating-system audit integration.
+- [ ] User and process event correlation.
+- [ ] Investigation report generation.
+- [ ] End-to-end testing.
+- [ ] Demonstration screenshots.
+
+## 📚 References & Learning Areas
+
+- Python Documentation
+- Digital Forensics Fundamentals
+- Operating System Auditing
+- Cryptographic Hashing
+- Filesystem Monitoring
+- Cybersecurity Incident Response
 ## 🚨 Problem Statement
 
 In modern computing environments, unauthorised access and modification of confidential files pose significant security risks.
