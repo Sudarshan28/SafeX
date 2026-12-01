@@ -1,0 +1,5 @@
+department,budget_usd,spent_usd,variance_usd,status
+Engineering,450000,432100,17900,APPROVED
+Cybersecurity,210000,204500,5500,APPROVED
+Operations,180000,176200,3800,APPROVED
+Research,150000,141000,9000,APPROVED
