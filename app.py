@@ -8,6 +8,7 @@ from config.settings import Settings, get_settings
 from core.database import DatabaseManager
 from core.event_collector import EventCollector
 from core.file_monitor import FileMonitorService
+from forensic.simulator import run_fast_simulation
 from ui.file_integrity import render_file_integrity
 from ui.investigation_centre import render_investigation_centre
 from ui.live_monitoring import render_live_monitoring
@@ -36,6 +37,9 @@ def init_services() -> tuple[Settings, DatabaseManager, EventCollector, FileMoni
         collector=collector,
         ignored_patterns=settings.ignored_patterns,
     )
+    # Auto-seed initial telemetry on fresh deployments (e.g. Render) if empty
+    if db.get_event_stats()["total_events"] == 0:
+        run_fast_simulation(db=db, collector=collector, settings=settings, monitor=None)
     return settings, db, collector, monitor
 
 
@@ -76,7 +80,7 @@ def main() -> None:
     if page == "Overview":
         render_overview(db=db, monitor=monitor)
     elif page == "Live Monitoring":
-        render_live_monitoring(db=db, monitor=monitor, settings=settings)
+        render_live_monitoring(db=db, monitor=monitor, settings=settings, collector=_collector)
     elif page == "File Integrity":
         render_file_integrity(db=db, settings=settings)
     elif page == "Investigation Centre":

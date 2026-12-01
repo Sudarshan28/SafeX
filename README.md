@@ -177,6 +177,20 @@ pytest -v
 
 ---
 
+## ☁️ Deploying on Render
+
+SafeX includes a ready-to-use [`render.yaml`](render.yaml) Blueprint:
+
+1. Push your repository to GitHub (`main` branch).
+2. In the [Render Dashboard](https://dashboard.render.com/), click **New + → Blueprint** (or **New + → Web Service**) and connect `Sudarshan28/SafeX`.
+3. If creating a Web Service manually, use:
+   - **Runtime:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+4. On cold start, SafeX automatically creates a SHA-256 baseline and seeds initial sample telemetry, and you can trigger live simulations anytime from **Live Monitoring → Simulate Tamper Attack**.
+
+---
+
 ## 🧪 Automated Test Results
 
 All 9 automated unit and integration tests pass on Apple Silicon (`macOS`, `Python 3.14.2`):

@@ -10,7 +10,9 @@ import streamlit as st
 
 from config.settings import Settings
 from core.database import DatabaseManager
+from core.event_collector import EventCollector
 from core.file_monitor import FileMonitorService
+from forensic.simulator import reset_sample_environment, run_fast_simulation
 from ui.styles import render_page_header
 
 
@@ -18,6 +20,7 @@ def render_live_monitoring(
     db: DatabaseManager,
     monitor: FileMonitorService,
     settings: Settings,
+    collector: EventCollector | None = None,
 ) -> None:
     """Render the Live Monitoring control and real-time feed page."""
     render_page_header(
@@ -50,6 +53,28 @@ def render_live_monitoring(
                 st.rerun()
 
         auto_refresh = st.checkbox("Auto-refresh feed every 2s", value=False)
+
+        st.markdown("**Quick Demo Controls**")
+        sim_col, rst_col = st.columns(2)
+        with sim_col:
+            if st.button("Simulate Tamper Attack", use_container_width=True):
+                active_collector = collector or EventCollector(db=db, settings=settings)
+                res = run_fast_simulation(
+                    db=db,
+                    collector=active_collector,
+                    settings=settings,
+                    monitor=monitor,
+                )
+                st.toast(
+                    f"Simulated attack! Total events: {res['total_events']}, "
+                    f"Suspicious: {res['suspicious_events']}"
+                )
+                st.rerun()
+        with rst_col:
+            if st.button("Reset Demo State", use_container_width=True):
+                reset_sample_environment(db=db, settings=settings)
+                st.toast("Sample data and baseline reset cleanly.")
+                st.rerun()
 
     with col_paths:
         st.subheader("Monitored Directories")
